@@ -33,3 +33,17 @@ Thumbs.db
 
 # local Archify CLI checkout used while authoring diagrams
 .tmp-archify/
+
+# HyperFrames local captures, checks, renders, tooling (source compositions stay tracked)
+hyperframes/**/capture/
+hyperframes/**/capture-*/
+hyperframes/**/.hyperframes/
+hyperframes/**/.thumbnails/
+hyperframes/**/out/
+hyperframes/**/renders/
+hyperframes/**/*.mp4
+hyperframes/**/.venv/
+hyperframes/**/node_modules/
+
+# Agent skill copies from `npx skills add` (lockfile stays tracked)
+.agents/

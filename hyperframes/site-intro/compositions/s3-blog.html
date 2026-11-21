@@ -1,0 +1,74 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Newsreader";
+      src: url("assets/fonts/7958be14d56477d6.woff2") format("woff2");
+      font-weight: 500 700;
+      font-style: normal;
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #1c1917;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #s3 {
+      width: 1680px;
+      text-align: center;
+      font-family: "Newsreader", serif;
+      font-size: 88px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: #f5f0e8;
+    }
+    #s3 .w {
+      display: inline-block;
+      margin-right: 0.26em;
+    }
+    #s3 .w:last-child {
+      margin-right: 0;
+    }
+    #s3 .accent {
+      color: #2dd4bf;
+    }
+  </style>
+  <div id="root" data-composition-id="s3-blog" data-width="1920" data-height="1080">
+    <div class="clip" data-start="0" data-duration="1.9" data-track-index="0">
+      <h1 id="s3">
+        <span class="w">This</span><span class="w">isn't</span><span class="w">your</span
+        ><span class="w accent">regular</span><span class="w">blog.</span>
+      </h1>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true })
+    tl.fromTo(
+      "#root",
+      { backgroundColor: "#e7f0ee" },
+      { backgroundColor: "#1c1917", duration: 0.22, ease: "power2.inOut" },
+      0,
+    )
+    tl.fromTo(
+      "#s3 .w",
+      { opacity: 0, filter: "blur(12px)", y: -32 },
+      {
+        opacity: 1,
+        filter: "blur(0px)",
+        y: 0,
+        duration: 0.15,
+        ease: "power4.out",
+        stagger: 0.05,
+      },
+      0.06,
+    )
+    tl.fromTo("#s3 .accent", { scale: 1 }, { scale: 1.1, duration: 0.12, ease: "power2.out" }, 0.7)
+    tl.to("#s3 .accent", { scale: 1, duration: 0.12, ease: "power2.in" }, 0.82)
+    tl.to("#s3", { y: 40, filter: "blur(10px)", opacity: 0, duration: 0.14, ease: "power3.in" }, 1.7)
+    window.__timelines["s3-blog"] = tl
+  </script>
+</template>

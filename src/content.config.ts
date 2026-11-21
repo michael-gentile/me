@@ -8,6 +8,9 @@ const blog = defineCollection({
     date: z.coerce.date(),
     tags: z.array(z.string()).default([]),
     summary: z.string(),
+    /** Optional MP4 under public/, e.g. /videos/me-launch.mp4 (base applied at render). */
+    video: z.string().optional(),
+    videoLabel: z.string().optional(),
   }),
 })
 

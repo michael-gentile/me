@@ -1,0 +1,93 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Newsreader";
+      src: url("assets/fonts/7958be14d56477d6.woff2") format("woff2");
+      font-weight: 500 700;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Source Sans 3";
+      src: url("assets/fonts/11930853a3e77073.woff2") format("woff2");
+      font-weight: 200 600;
+      font-style: normal;
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f6f1e8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #s5-inner {
+      width: 1680px;
+      text-align: center;
+    }
+    #s5 {
+      font-family: "Newsreader", serif;
+      font-size: 72px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: #1c1917;
+    }
+    #s5 .w {
+      display: inline-block;
+      margin-right: 0.24em;
+    }
+    #s5 .w:last-child {
+      margin-right: 0;
+    }
+    #s5 .accent {
+      color: #0f766e;
+    }
+    #s5-url {
+      margin-top: 36px;
+      font-family: "Source Sans 3", sans-serif;
+      font-size: 32px;
+      font-weight: 500;
+      color: #0f766e;
+    }
+  </style>
+  <div id="root" data-composition-id="s5-end" data-width="1920" data-height="1080">
+    <div class="clip" data-start="0" data-duration="2.8" data-track-index="0">
+      <div id="s5-inner">
+        <h1 id="s5">
+          <span class="w">Check</span><span class="w">out</span><span class="w">what</span
+          ><span class="w accent">Mike's</span><span class="w">been</span><span class="w">tinkering</span
+          ><span class="w">with.</span>
+        </h1>
+        <p id="s5-url">michael-gentile.github.io/me</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true })
+    tl.fromTo(
+      "#s5 .w",
+      { opacity: 0, filter: "blur(12px)", y: 24 },
+      {
+        opacity: 1,
+        filter: "blur(0px)",
+        y: 0,
+        duration: 0.14,
+        ease: "power4.out",
+        stagger: 0.04,
+      },
+      0.04,
+    )
+    tl.fromTo(
+      "#s5-url",
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.2, ease: "power3.out" },
+      0.55,
+    )
+    tl.fromTo("#s5 .accent", { scale: 1 }, { scale: 1.08, duration: 0.12, ease: "power2.out" }, 0.65)
+    tl.to("#s5 .accent", { scale: 1, duration: 0.12, ease: "power2.in" }, 0.77)
+    window.__timelines["s5-end"] = tl
+  </script>
+</template>

@@ -1,0 +1,18 @@
+{
+  "provider": "kokoro",
+  "voice": "af_nova",
+  "speed": 1.5,
+  "style": "confident, clear, energetic",
+  "lines": [
+    { "id": "hook", "text": "Are you bored?" },
+    { "id": "place", "text": "You've come to the right place." },
+    { "id": "blog", "text": "This isn't your regular blog." },
+    { "id": "nerd", "text": "Just a nerd learning new things!" },
+    { "id": "end", "text": "Check out what Mike's been tinkering with." }
+  ],
+  "bgm": {
+    "mode": "generate",
+    "query": "subtle electronic minimal pulse under narration",
+    "prompt": "subtle minimal electronic underscore, soft synth pulse, light percussion, energetic but restrained, 10 seconds"
+  }
+}

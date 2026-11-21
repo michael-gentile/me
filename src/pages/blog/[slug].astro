@@ -53,6 +53,9 @@ const readingTime = formatReadingTime(minutes)
 const pageUrl = absoluteUrl(postPagePath(post))
 const markdownHref = absoluteUrl(postMarkdownPath(post))
 const ogImage = absoluteUrl(`/og/${post.id}.png`)
+const videoSrc = post.data.video ? withBase(post.data.video) : undefined
+const videoLabel =
+  post.data.videoLabel ?? `Video for ${post.data.title}`
 const jsonLd = [
   {
     '@type': 'BlogPosting',
@@ -121,6 +124,24 @@ const jsonLd = [
       )
     }
     <TableOfContents headings={headings} />
+    {
+      videoSrc && (
+        <div class="prose prose-compact mt-8 max-w-none dark:prose-invert">
+          <video
+            id="post-video"
+            class="post-video"
+            controls
+            playsinline
+            preload="metadata"
+            width="1280"
+            height="720"
+            aria-label={videoLabel}
+          >
+            <source src={videoSrc} type="video/mp4" />
+          </video>
+        </div>
+      )
+    }
     <div class="prose prose-compact mt-8 max-w-none dark:prose-invert">
       <Content />
     </div>

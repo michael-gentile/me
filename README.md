@@ -53,12 +53,15 @@ date: 2026-09-15
 tags:
   - ai
 summary: "One or two sentences for the list."
+# optional: MP4 under public/ (path without /me base)
+# video: "/videos/example.mp4"
+# videoLabel: "Short description for accessibility"
 ---
 
 Body of the post.
 ```
 
-The filename becomes the URL slug. Prefer a `Product: catchphrase` title that still matches that slug’s topic (e.g. `Tailscale: a private mesh for agent hosts`), not a clever CTA that hides the subject.
+The filename becomes the URL slug. Prefer a `Product: catchphrase` title that still matches that slug’s topic (e.g. `Tailscale: a private mesh for agent hosts`), not a clever CTA that hides the subject. Optional `video` renders a native `<video controls>` on the post page (markdown alone cannot host `<video>` reliably under the Sätteri processor).
 
 ### Blog voice
 
@@ -72,6 +75,8 @@ Write like a standalone engineering post, not a personal adventure diary or a se
 - Prefer longer, well-formed technical sentences over staccato fragments.
 
 Screenshots live in `public/images/blog/` and are referenced as `/me/images/blog/filename.webp` so they also work in the markdown alternate. Interactive Archify diagrams ship from `public/archify/` (source JSON under `.archify/`).
+
+HyperFrames kinetic launch (HTML → MP4 for the HyperFrames post) lives in `hyperframes/site-intro/`. The shipped file is `public/videos/me-launch.mp4` (embedded via post frontmatter `video`). Install skills with `npx skills add heygen-com/hyperframes` (see `skills-lock.json`). Preview with `cd hyperframes/site-intro && npx hyperframes preview`; lint with `npx hyperframes check --json`. Captures, check artifacts, thumbnails, local `.venv`, and raw renders are gitignored.
 
 ## GitHub Pages
 

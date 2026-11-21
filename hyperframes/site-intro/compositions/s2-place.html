@@ -1,0 +1,74 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Newsreader";
+      src: url("assets/fonts/7958be14d56477d6.woff2") format("woff2");
+      font-weight: 500 700;
+      font-style: normal;
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #e7f0ee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #s2 {
+      width: 1680px;
+      text-align: center;
+      font-family: "Newsreader", serif;
+      font-size: 88px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: #1c1917;
+    }
+    #s2 .w {
+      display: inline-block;
+      margin-right: 0.26em;
+    }
+    #s2 .w:last-child {
+      margin-right: 0;
+    }
+    #s2 .accent {
+      color: #0f766e;
+    }
+  </style>
+  <div id="root" data-composition-id="s2-place" data-width="1920" data-height="1080">
+    <div class="clip" data-start="0" data-duration="1.8" data-track-index="0">
+      <h1 id="s2">
+        <span class="w">You've</span><span class="w">come</span><span class="w">to</span><span class="w">the</span
+        ><span class="w accent">right</span><span class="w">place.</span>
+      </h1>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true })
+    tl.fromTo(
+      "#root",
+      { backgroundColor: "#f6f1e8" },
+      { backgroundColor: "#e7f0ee", duration: 0.28, ease: "power2.inOut" },
+      0,
+    )
+    tl.fromTo(
+      "#s2 .w",
+      { opacity: 0, filter: "blur(12px)", x: -24 },
+      {
+        opacity: 1,
+        filter: "blur(0px)",
+        x: 0,
+        duration: 0.15,
+        ease: "power4.out",
+        stagger: 0.045,
+      },
+      0.05,
+    )
+    tl.fromTo("#s2 .accent", { scale: 1 }, { scale: 1.1, duration: 0.12, ease: "power2.out" }, 0.65)
+    tl.to("#s2 .accent", { scale: 1, duration: 0.12, ease: "power2.in" }, 0.77)
+    tl.to("#s2", { x: 80, filter: "blur(10px)", opacity: 0, duration: 0.14, ease: "power3.in" }, 1.6)
+    window.__timelines["s2-place"] = tl
+  </script>
+</template>

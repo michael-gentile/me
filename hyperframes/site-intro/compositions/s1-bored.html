@@ -1,0 +1,56 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Newsreader";
+      src: url("assets/fonts/7958be14d56477d6.woff2") format("woff2");
+      font-weight: 500 700;
+      font-style: normal;
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f6f1e8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #s1 {
+      width: 1600px;
+      text-align: center;
+      font-family: "Newsreader", serif;
+      font-size: 110px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: #1c1917;
+    }
+    #s1 .w {
+      display: inline-block;
+      margin-right: 0.28em;
+    }
+    #s1 .w:last-child {
+      margin-right: 0;
+    }
+    #s1 .accent {
+      color: #0f766e;
+    }
+  </style>
+  <div id="root" data-composition-id="s1-bored" data-width="1920" data-height="1080">
+    <div class="clip" data-start="0" data-duration="1.5" data-track-index="0">
+      <h1 id="s1">
+        <span class="w">Are</span><span class="w">you</span><span class="w accent">bored?</span>
+      </h1>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true })
+    // Frame 0 is the thumbnail: line already on screen, then settles and punches.
+    tl.fromTo("#s1", { scale: 1.08 }, { scale: 1, duration: 0.35, ease: "power3.out" }, 0)
+    tl.fromTo("#s1 .accent", { scale: 1 }, { scale: 1.1, duration: 0.12, ease: "power2.out" }, 0.4)
+    tl.to("#s1 .accent", { scale: 1, duration: 0.12, ease: "power2.in" }, 0.52)
+    tl.to("#s1", { filter: "blur(10px)", opacity: 0, duration: 0.14, ease: "power3.in" }, 1.32)
+    window.__timelines["s1-bored"] = tl
+  </script>
+</template>

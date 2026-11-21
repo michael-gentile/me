@@ -150,6 +150,23 @@ html.dark .prose img {
   border-color: var(--color-line-dark);
 }
 
+.prose video,
+.post-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0;
+  margin-bottom: 0.5em;
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem;
+  background-color: #000;
+}
+
+html.dark .prose video,
+html.dark .post-video {
+  border-color: var(--color-line-dark);
+}
+
 .prose h2,
 .prose h3 {
   scroll-margin-top: 5rem;

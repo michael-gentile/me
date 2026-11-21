@@ -1,0 +1,74 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Newsreader";
+      src: url("assets/fonts/7958be14d56477d6.woff2") format("woff2");
+      font-weight: 500 700;
+      font-style: normal;
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f6f1e8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #s4 {
+      width: 1680px;
+      text-align: center;
+      font-family: "Newsreader", serif;
+      font-size: 84px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: #1c1917;
+    }
+    #s4 .w {
+      display: inline-block;
+      margin-right: 0.26em;
+    }
+    #s4 .w:last-child {
+      margin-right: 0;
+    }
+    #s4 .accent {
+      color: #0f766e;
+    }
+  </style>
+  <div id="root" data-composition-id="s4-nerd" data-width="1920" data-height="1080">
+    <div class="clip" data-start="0" data-duration="2" data-track-index="0">
+      <h1 id="s4">
+        <span class="w">Just</span><span class="w">a</span><span class="w accent">nerd</span
+        ><span class="w">learning</span><span class="w">new</span><span class="w">things!</span>
+      </h1>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true })
+    tl.fromTo(
+      "#root",
+      { backgroundColor: "#1c1917" },
+      { backgroundColor: "#f6f1e8", duration: 0.22, ease: "power2.inOut" },
+      0,
+    )
+    tl.fromTo(
+      "#s4 .w",
+      { opacity: 0, filter: "blur(12px)", scale: 1.12 },
+      {
+        opacity: 1,
+        filter: "blur(0px)",
+        scale: 1,
+        duration: 0.16,
+        ease: "power4.out",
+        stagger: 0.05,
+      },
+      0.05,
+    )
+    tl.fromTo("#s4 .accent", { rotation: 0 }, { rotation: -4, duration: 0.1, ease: "power2.out" }, 0.6)
+    tl.to("#s4 .accent", { rotation: 0, duration: 0.1, ease: "power2.in" }, 0.7)
+    tl.to("#s4", { scale: 1.08, filter: "blur(10px)", opacity: 0, duration: 0.14, ease: "power3.in" }, 1.8)
+    window.__timelines["s4-nerd"] = tl
+  </script>
+</template>
