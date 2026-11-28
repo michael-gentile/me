@@ -78,6 +78,8 @@ Screenshots live in `public/images/blog/` and are referenced as `/me/images/blog
 
 HyperFrames kinetic launch (HTML → MP4 for the HyperFrames post) lives in `hyperframes/site-intro/`. The shipped file is `public/videos/me-launch.mp4` (embedded via post frontmatter `video`). Install skills with `npx skills add heygen-com/hyperframes` (see `skills-lock.json`). Preview with `cd hyperframes/site-intro && npx hyperframes preview`; lint with `npx hyperframes check --json`. Captures, check artifacts, thumbnails, local `.venv`, and raw renders are gitignored.
 
+LiteParse / OCRia-nano bench scratch (sample PDFs, venv, Markdown dumps) lives under `.tmp-ocr/` and is gitignored; the post ships measured numbers and a page WebP under `public/images/blog/`.
+
 ## GitHub Pages
 
 This repo deploys from `.github/workflows/deploy.yml` on push to `main`.

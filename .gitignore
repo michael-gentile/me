@@ -34,6 +34,9 @@ Thumbs.db
 # local Archify CLI checkout used while authoring diagrams
 .tmp-archify/
 
+# local OCR / LiteParse bench scratch
+.tmp-ocr/
+
 # HyperFrames local captures, checks, renders, tooling (source compositions stay tracked)
 hyperframes/**/capture/
 hyperframes/**/capture-*/
